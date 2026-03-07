@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>এনামুল কম্পিউটার - অনলাইন সার্ভিস সেন্টার</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f4f7f9; color: #333; line-height: 1.6; }
+        
+        /* হেডার ও লোগো */
+        header { background-color: #004a99; color: white; padding: 40px 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .logo-box { width: 100px; height: 100px; background-color: white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border: 4px solid #fff; overflow: hidden; }
+        .logo-box img { max-width: 100%; height: auto; }
+        .no-logo-text { color: #004a99; font-weight: bold; font-size: 14px; }
+        header h1 { margin: 0; font-size: 32px; }
+        header p { margin: 5px 0 0; font-size: 18px; opacity: 0.9; }
+        /* নেভিগেশন */
+        nav { background: #003366; padding: 12px; text-align: center; position: sticky; top: 0; z-index: 1000; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; font-size: 16px; transition: 0.3s; }
+        nav a:hover { color: #25D366; }
+        .container { padding: 30px 20px; max-width: 800px; margin: auto; }
+        
+        /* হিরো সেকশন */
+        .hero { background: white; padding: 35px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 5px solid #004a99; margin-bottom: 40px; }
+        .hero h2 { color: #004a99; margin-top: 0; }
+        /* সার্ভিস কার্ড */
+        .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 45px; }
+        .service-card { background: #fff; padding: 25px; border-radius: 12px; border: 1px solid #e0e6ed; text-align: center; transition: 0.3s; }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,74,153,0.1); border-color: #004a99; }
+        .service-card h3 { color: #004a99; margin: 0 0 10px; }
+        .service-card p { margin: 0; color: #666; font-size: 14px; }
+        /* অর্ডার সেকশন */
+        .order-section { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; border-top: 5px solid #004a99; }
+        .order-section h2 { color: #004a99; margin-top: 0; }
+        .order-btn { background-color: #004a99; color: white; border: none; font-size: 22px; font-weight: bold; cursor: pointer; padding: 20px 40px; border-radius: 10px; width: 100%; max-width: 450px; text-decoration: none; display: inline-block; transition: 0.3s; box-shadow: 0 5px 15px rgba(0,74,153,0.3); margin: 20px 0; }
+        .order-btn:hover { background-color: #003366; transform: scale(1.02); }
+        
+        .contact-info { margin-top: 30px; border-top: 1px dashed #ccc; padding-top: 25px; }
+        .phone-num { font-size: 24px; color: #004a99; font-weight: bold; display: block; margin: 10px 0; }
+        footer { text-align: center; padding: 40px 20px; background: #003366; color: white; margin-top: 60px; }
+        
+        @media (max-width: 600px) {
+            header h1 { font-size: 26px; }
+            .order-btn { font-size: 18px; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo-box">
+        <img src="logo.png" alt="লোগো" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="no-logo-text" style="display:none;">এনামুল<br>কম্পিউটার</div>
+    </div>
+    <h1>এনামুল কম্পিউটার</h1>
+    <p>অনলাইনের যাবতীয় কাজের বিশ্বস্ত প্রতিষ্ঠান</p>
+</header>
+<nav>
+    <a href="#">হোম</a>
+    <a href="#services">সেবাসমূহ</a>
+    <a href="#order">কাজ জমা দিন</a>
+</nav>
+<div class="container">
+    <div class="hero">
+        <h2>ঘরে বসেই আপনার কাজ সম্পন্ন করুন</h2>
+        <p>আমরা আপনার অনলাইনের কাজগুলো নিখুঁতভাবে করে দেব। আপনি শুধু তথ্য দিন, বাকি কাজ আমাদের। কাজ শেষে আপনার পছন্দের মাধ্যমে ডেলিভারি দেওয়া হবে।</p>
+    </div>
+    <h2 id="services" style="text-align:center; color:#004a99;">আমাদের সেবাসমূহ</h2>
+    <div class="services">
+        <div class="service-card"><h3>চাকরির আবেদন</h3><p>সকল সরকারি ও বেসরকারি আবেদন</p></div>
+        <div class="service-card"><h3>ভর্তি ও রেজাল্ট</h3><p>স্কুল/কলেজ/ভার্সিটি অনলাইন কাজ</p></div>
+        <div class="service-card"><h3>টাইপিং</h3><p>বাংলা, ইংরেজি ও গাণিতিক নির্ভুল কম্পোজ</p></div>
+        <div class="service-card"><h3>তথ্য সেবা</h3><p>যেকোনো অনলাইন ফরম পূরণ ও ইমেইল</p></div>
+    </div>
+    <div id="order" class="order-section">
+        <h2>অনলাইনে অর্ডার করুন</h2>
+        <p>নিচের বাটনে ক্লিক করে ফরমটি পূরণ করুন এবং আপনার প্রয়োজনীয় ফাইল (ছবি/ডকুমেন্ট) আপলোড করুন।</p>
+        
+        <a href="
+https://docs.google.com/forms/d/e/1FAIpQLSfcBPZkqqZ3FFmpjVviUfm95_syYYEc_fNaVBICYx_mQmj10Q/viewform?usp=sf_link"
+ target="_blank" class="order-btn">
+             📁 এখানে ক্লিক করে কাজ জমা দিন
+        </a>
+        <div class="contact-info">
+            <p>যেকোনো জরুরি প্রয়োজনে সরাসরি কল করুন:</p>
+            <a href="tel:01776727073" class="phone-num">01776727073</a>
+            <p>ঠিকানা: আপনার দোকানের ঠিকানা এখানে লিখে দিন</p>
+        </div>
+    </div>
+</div>
+<footer>
+    <p>&copy; ২০২৬ এনামুল কম্পিউটার | প্রোপ্রাইটর: এনামুল হক</p>
+    <p>আপনার আস্থাই আমাদের পথচলা</p>
+</footer>
+</body>
+</html>

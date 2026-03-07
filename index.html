@@ -10,19 +10,39 @@
             --light-blue: #e7f1ff;
             --dark-blue: #003366;
             --whatsapp-green: #25d366;
+            --bkash-color: #d12053;
         }
         
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; }
         
+        /* উন্নত হেডার স্টাইল */
         header { 
             background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue));
-            color: white; padding: 40px 20px; text-align: center;
-            border-bottom-left-radius: 50px; border-bottom-right-radius: 50px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            color: white; padding: 50px 20px; text-align: center;
+            border-bottom-left-radius: 60px; border-bottom-right-radius: 60px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
         }
 
-        header h1 { margin: 0; font-size: 2.5em; letter-spacing: 1px; }
-        header p { margin-top: 10px; opacity: 0.9; }
+        /* 'এনামুল কম্পিউটার' লেখার নতুন ডিজাইন */
+        header h1 { 
+            margin: 0; 
+            font-size: 3.5em; /* আরও বড় এবং আকর্ষণীয় */
+            letter-spacing: 2px;
+            font-weight: 900;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2), /* হালকা গভীরতা */
+                         4px 4px 0px rgba(0, 0, 0, 0.1), /* আরও গভীরতা */
+                         0px 10px 15px rgba(0, 0, 0, 0.3); /* গ্লো বা ভাব */
+            font-family: 'SolaimanLipi', sans-serif, 'Segoe UI'; /* বাংলা ফন্ট ব্যাকআপ */
+            transform: skew(-2deg); /* সামান্য স্টাইলিশ বাঁক */
+        }
+
+        header p { 
+            margin-top: 15px; 
+            opacity: 0.95; 
+            font-size: 1.2em;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
 
         .container { max-width: 1000px; margin: -30px auto 40px; padding: 0 15px; }
 
@@ -39,26 +59,30 @@
 
         .service-card:hover { transform: translateY(-10px); }
         .service-card h3 { color: var(--dark-blue); margin-bottom: 10px; font-size: 1.3em; }
-        .service-card p { color: #555; line-height: 1.6; }
 
-        .feed-section { background: white; border-radius: 15px; padding: 25px; margin-top: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-        .post-input-box { border: 2px solid var(--light-blue); border-radius: 10px; padding: 15px; margin-bottom: 20px; }
-        textarea { width: 100%; border: none; outline: none; font-size: 16px; resize: none; background: transparent; }
+        /* পেমেন্ট এবং ফর্ম সেকশন */
+        .action-section { background: white; border-radius: 15px; padding: 25px; margin-top: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; }
         
-        .btn-post { 
-            background: var(--primary-blue); color: white; border: none; 
-            padding: 10px 25px; border-radius: 25px; cursor: pointer; font-weight: bold;
+        .btn-bkash {
+            background-color: var(--bkash-color);
+            color: white; padding: 15px 30px; border: none; border-radius: 10px;
+            font-size: 18px; font-weight: bold; cursor: pointer; text-decoration: none;
+            display: inline-block; margin: 10px 0; transition: 0.3s;
         }
+        .btn-bkash:hover { background-color: #b11a46; transform: scale(1.05); }
+
+        /* গুগল ফর্ম ফ্রেম */
+        .form-container { position: relative; width: 100%; padding-top: 120%; /* ফর্মের উচ্চতা নিয়ন্ত্রণের জন্য */ overflow: hidden; }
+        .form-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 15px; }
 
         /* হোয়াটসঅ্যাপ ফ্লোটিং বাটন */
         .whatsapp-float {
             position: fixed; width: 60px; height: 60px; bottom: 20px; right: 20px;
             background-color: var(--whatsapp-green); color: #FFF; border-radius: 50px;
-            text-align: center; font-size: 30px; box-shadow: 2px 5px 10px rgba(0,0,0,0.3);
+            text-align: center; font-size: 35px; box-shadow: 2px 5px 10px rgba(0,0,0,0.3);
             z-index: 100; display: flex; align-items: center; justify-content: center;
-            text-decoration: none; transition: transform 0.3s ease;
+            text-decoration: none;
         }
-        .whatsapp-float:hover { transform: scale(1.1); background-color: #128c7e; }
         .whatsapp-text {
             position: fixed; bottom: 35px; right: 85px; background: white;
             padding: 5px 12px; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
@@ -66,7 +90,6 @@
         }
 
         footer { background: #222; color: white; text-align: center; padding: 30px 20px; margin-top: 50px; border-top: 4px solid var(--primary-blue); }
-        footer p { margin: 5px 0; }
     </style>
 </head>
 <body>
@@ -80,46 +103,36 @@
     <div class="services-grid">
         <div class="service-card">
             <h3>চাকরির আবেদন</h3>
-            <p>সঠিক ও দ্রুততার সাথে সকল সরকারি-বেসরকারি চাকরির অনলাইন আবেদন করা হয়।</p>
-        </div>
-        <div class="service-card">
-            <h3>অনলাইন রেজাল্ট</h3>
-            <p>PSC, JSC, SSC ও HSC পরীক্ষার রেজাল্ট এবং বিস্তারিত মার্কশিট সংগ্রহ করুন।</p>
+            <p>সরকারি ও বেসরকারি চাকরির সকল অনলাইন আবেদন নির্ভুলভাবে করা হয়।</p>
         </div>
         <div class="service-card" style="border-top-color: #28a745;">
-            <h3>ইউনিয়ন পরিষদ সেবা</h3>
-            <p>ওয়ারিশকাম সনদ, চারিত্রিক ও ভূমিহীন প্রত্যয়ন পত্রের সকল অনলাইন আবেদন।</p>
+            <h3>ইউপি ও ভূমি সেবা</h3>
+            <p>ওয়ারিশকাম সনদ, নামজারি ও খাজনা সংক্রান্ত সকল ডিজিটাল কাজ।</p>
         </div>
         <div class="service-card" style="border-top-color: #ffc107;">
-            <h3>নামজারি ও খাজনা</h3>
-            <p>জমির ই-নামজারি (Mutation) এবং অনলাইন ভূমি উন্নয়ন কর বা খাজনা প্রদান।</p>
-        </div>
-        <div class="service-card" style="border-top-color: #dc3545;">
-            <h3>ভাতাভোগীদের আবেদন</h3>
-            <p>বয়স্ক, বিধবা ও প্রতিবন্ধী ভাতার অনলাইন আবেদন ও কার্ড সংক্রান্ত কাজ।</p>
-        </div>
-        <div class="service-card">
-            <h3>প্রফেশনাল টাইপিং</h3>
-            <p>বাংলা ও ইংরেজি নির্ভুল টাইপিং, কম্পোজ এবং প্রিন্টিং সেবা।</p>
+            <h3>অনলাইন পেমেন্ট</h3>
+            <p>বিকাশ বা নগদের মাধ্যমে ঘরে বসেই বিল পরিশোধের সুবিধা।</p>
         </div>
     </div>
 
-    <div class="feed-section">
-        <h2 style="color: var(--primary-blue); border-bottom: 2px solid var(--light-blue); padding-bottom: 10px;">নতুন আপডেট</h2>
-        <div class="post-input-box">
-            <textarea rows="2" placeholder="দোকানের কোনো নতুন অফার বা নোটিশ শেয়ার করুন..."></textarea>
-            <button class="btn-post">শেয়ার করুন</button>
-        </div>
+    <div class="action-section">
+        <h2 style="color: var(--bkash-color);">বিকাশ পেমেন্ট (Personal)</h2>
+        <p>কাজের বিল পরিশোধ করতে নিচের বাটনে ক্লিক করে নম্বরটি নিন অথবা সেন্ড মানি করুন।</p>
+        <a href="tel:01776727073" class="btn-bkash">
+            বিকাশ: 01776727073
+        </a>
+    </div>
 
-        <div style="border-left: 4px solid var(--primary-blue); padding-left: 15px; margin-top: 20px;">
-            <strong style="color: var(--dark-blue);">মো: এনামুল কবির (প্রোপ্রাইটর)</strong>
-            <p>আজ থেকে ইউনিয়ন পরিষদের সকল ভাতার নতুন আবেদন গ্রহণ করা হচ্ছে। দ্রুত যোগাযোগ করুন।</p>
-            <small style="color: #888;">এখনই • এনামুল কম্পিউটার</small>
+    <div class="action-section">
+        <h2 style="color: var(--primary-blue);">তথ্য ও ফাইল জমা দিন</h2>
+        <p>নিচের ফর্মে আপনার নাম, মোবাইল নম্বর এবং প্রয়োজনীয় ফাইল আপলোড করে সাবমিট করুন।</p>
+        <div class="form-container">
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe62mkyNJL4rXnfiHKk_5b5Nk7wxzNKeMj122Qr15FkGw-QzA/viewform?embedded=true">লোড হচ্ছে...</iframe>
         </div>
     </div>
 </div>
 
-<a href="https://wa.me/8801776727073?text=হ্যালো এনামুল ভাই, আমার একটি কাজ আছে।" class="whatsapp-float" target="_blank">
+<a href="https://wa.me/8801776727073?text=হ্যালো এনামুল ভাই, আমি ওয়েবসাইট থেকে ফর্ম পূরণ করেছি।" class="whatsapp-float" target="_blank">
     <span>💬</span>
 </a>
 <div class="whatsapp-text">সরাসরি কথা বলুন</div>

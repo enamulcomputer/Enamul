@@ -15,7 +15,7 @@
         }
         
         body { 
-            font-family: 'Segoe UI', Arial, sans-serif; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
             background: linear-gradient(135deg, #f0f4f8 0%, #d7e3fc 100%);
             margin: 0; padding: 0; color: #333;
         }
@@ -28,6 +28,7 @@
             font-weight: bold;
             font-size: 1.1em;
             border-bottom: 2px solid #fbc02d;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
         
         header { 
@@ -43,9 +44,11 @@
             transform: skew(-2deg);
         }
 
+        header p { font-size: 1.3em; margin-top: 10px; opacity: 0.9; }
+
         .container { max-width: 1100px; margin: -40px auto 50px; padding: 0 20px; }
 
-        /* সার্ভিস কার্ড */
+        /* সার্ভিস গ্রিড */
         .services-grid { 
             display: grid; 
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
@@ -59,12 +62,15 @@
             transition: all 0.4s ease;
         }
 
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .service-card h3 { color: var(--deep-blue); font-size: 1.4em; margin-bottom: 10px; }
+
         /* PDF ডাউনলোড বাটন */
         .btn-pdf {
             background-color: var(--pdf-red);
             color: white; padding: 12px 25px; border-radius: 10px;
             font-size: 16px; font-weight: bold; text-decoration: none;
-            display: inline-block; margin-top: 30px; transition: 0.3s;
+            display: inline-block; margin: 30px 0; transition: 0.3s;
             box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
         }
         .btn-pdf:hover { background-color: #c0392b; transform: scale(1.05); }
@@ -78,16 +84,17 @@
         .qr-container img { 
             width: 250px; height: 250px; border-radius: 15px; border: 10px solid #fff;
             box-shadow: 0 5px 20px rgba(0,0,0,0.15); margin-bottom: 20px;
-            image-rendering: crisp-edges; image-rendering: pixelated;
+            image-rendering: crisp-edges;
         }
 
         .btn-call {
             background: var(--bkash-pink); color: white; padding: 15px 35px;
             border-radius: 50px; font-size: 18px; font-weight: bold;
-            text-decoration: none; display: inline-block;
+            text-decoration: none; display: inline-block; transition: 0.3s;
         }
+        .btn-call:hover { transform: scale(1.05); }
 
-        /* গুগল ফর্ম ফ্রেম - আপনার নতুন লিঙ্ক এখানে আপডেট করা হয়েছে */
+        /* গুগল ফর্ম ফ্রেম */
         .form-frame { 
             width: 100%; 
             height: 850px; 
@@ -96,6 +103,7 @@
             margin-top: 20px; 
         }
 
+        /* হোয়াটসঅ্যাপ বাটন */
         .whatsapp-btn {
             position: fixed; bottom: 30px; right: 30px;
             background: var(--whatsapp-green); color: white; width: 65px; height: 65px;
@@ -109,7 +117,7 @@
 <body>
 
 <div class="scrolling-notice">
-    <marquee scrollamount="7">স্বাগতম এনামুল কম্পিউটার-এ! এখানে চাকরির আবেদন, টাইপিং, প্রিন্টিং এবং ইউনিয়ন পরিষদের সকল ডিজিটাল সেবা যত্নসহকারে প্রদান করা হয়। সরাসরি যোগাযোগের জন্য হোয়াটসঅ্যাপ বাটনে ক্লিক করুন।</marquee>
+    <marquee scrollamount="7">স্বাগতম এনামুল কম্পিউটার-এ! এখানে চাকরির আবেদন, পাসপোর্ট সাইজ ছবি, টাইপিং, প্রিন্টিং, ভর্তি ও রেজাল্টসহ সকল ডিজিটাল সেবা যত্নসহকারে প্রদান করা হয়।</marquee>
 </div>
 
 <header>
@@ -119,38 +127,45 @@
 
 <div class="container">
     <div class="services-grid">
-        <div class="service-card"><h3>📝 চাকরির আবেদন</h3><p>সকল অনলাইন আবেদন নির্ভুলভাবে করা হয়।</p></div>
-        <div class="service-card"><h3>⌨️ টাইপিং ও প্রিন্টিং</h3><p>বাংলা ও ইংরেজি প্রফেশনাল কম্পোজ ও প্রিন্টিং।</p></div>
-        <div class="service-card"><h3>🏘️ ইউপি ও ভূমি সেবা</h3><p>ওয়ারিশকাম সনদ ও ই-নামজারি সংক্রান্ত কাজ।</p></div>
+        <div class="service-card" style="border-top-color: #e83e8c;">
+            <h3>📸 পাসপোর্ট সাইজ ছবি</h3>
+            <p>দ্রুত পাসপোর্ট সাইজ ছবি তৈরি, ব্যাকগ্রাউন্ড পরিবর্তন ও ল্যাব প্রিন্টিং করা হয়।</p>
+        </div>
+        <div class="service-card" style="border-top-color: #17a2b8;">
+            <h3>🎓 ভর্তি ও রেজাল্ট</h3>
+            <p>স্কুল, কলেজ ও বিশ্ববিদ্যালয় ভর্তি এবং সকল পরীক্ষার ফলাফল ও মার্কশিট সংগ্রহ।</p>
+        </div>
+        <div class="service-card">
+            <h3>📝 চাকরির আবেদন</h3>
+            <p>সরকারি ও বেসরকারি সকল চাকরির অনলাইন আবেদন নির্ভুলভাবে করা হয়।</p>
+        </div>
+        <div class="service-card" style="border-top-color: #28a745;">
+            <h3>⌨️ টাইপিং ও প্রিন্টিং</h3>
+            <p>বাংলা ও ইংরেজি প্রফেশনাল কম্পোজ এবং হাই-কোয়ালিটি লেজার প্রিন্টিং।</p>
+        </div>
+        <div class="service-card" style="border-top-color: #ffc107;">
+            <h3>🏘️ ইউপি ও ভূমি সেবা</h3>
+            <p>ওয়ারিশকাম সনদ, প্রত্যয়ন পত্র, নামজারি ও অনলাইন খাজনা সংক্রান্ত সকল কাজ।</p>
+        </div>
+        <div class="service-card" style="border-top-color: #6610f2;">
+            <h3>📄 অন্যান্য অনলাইন সেবা</h3>
+            <p>জন্ম নিবন্ধন সংশোধন, ভোটার আইডি কার্ড এবং বিবিধ অনলাইন ফরম পূরণ।</p>
+        </div>
     </div>
 
     <div style="text-align: center;">
-        <a href="service-list.pdf" class="btn-pdf" download>📥 সকল সার্ভিসের তালিকা ডাউনলোড করুন (PDF)</a>
-    </div>
-
-    <div class="glass-box">
-        <h2 style="color: var(--bkash-pink);">বিকাশ পেমেন্ট (QR)</h2>
-        <div class="qr-container">
-            <img src="https://raw.githubusercontent.com/Gemini-User-Files/main/output_13061.png" alt="Clear bKash QR">
-        </div>
-        <br>
-        <p>বিকাশ অ্যাপ দিয়ে স্ক্যান করুন অথবা নিচের নম্বরে সেন্ড মানি করুন।</p>
-        <a href="tel:01700988501" class="btn-call">নম্বর: 01700988501</a>
-    </div>
-
-    <div class="glass-box">
-        <h2 style="color: var(--bright-blue);">আবেদন ও ফাইল জমা দিন</h2>
-        <p>আপনার তথ্য ও ডকুমেন্ট নিচের ফর্মের মাধ্যমে আমাদের কাছে পাঠান।</p>
-        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScB3fcoXu1sIV_xHMa_jFSl6BFLITUkBasGyIEAFJRIbkk7Ag/viewform?embedded=true" class="form-frame">লোড হচ্ছে...</iframe>
-    </div>
-</div>
-
-<a href="https://wa.me/8801776727073" class="whatsapp-btn" target="_blank">💬</a>
-
+        <a href="service-list.pdf" class="btn-pdf"
 <footer>
-    <p style="font-size: 1.4em; font-weight: bold; margin-bottom: 10px;">এনামুল কম্পিউটার</p>
-    <p>প্রোপ্রাইটর: **মো: এনামুল কবির** | মোবাইল: **01776727073**</p>
-</footer>
+    <div style="margin-bottom: 15px;">
+        <p style="font-size: 1.6em; font-weight: 900; margin: 0; letter-spacing: 1px;">এনামুল কম্পিউটার</p>
+        <p style="font-size: 1.1em; opacity: 0.9;">আপনার বিশ্বস্ত ডিজিটাল সেবা কেন্দ্র</p>
+    </div>
 
-</body>
-</html>
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2); width: 60%; margin: 20px auto;">
+
+    <p style="font-size: 1.2em; font-weight: bold;">👤 প্রোপ্রাইটর: মো: এনামুল কবির</p>
+    <p style="font-size: 1.2em;">📞 মোবাইল: <a href="tel:01776727073" style="color: white; text-decoration: none;">01776727073</a></p>
+    <p style="font-size: 1em; opacity: 0.8; margin-top: 10px;">📍 BHOMRA UP,SATKHIRA SADAR,SATKHIRA, খুলনা বিভাগ, বাংলাদেশ</p>
+    
+    <p style="font-size: 0.8em; margin-top: 30px; opacity: 0.6;">&copy; 2026 এনামুল কম্পিউটার। সর্বস্বত্ব সংরক্ষিত।</p>
+</footer>
